@@ -11,7 +11,16 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
   --glass: rgba(10, 10, 15, 0.72);
+  --surface: rgba(255, 255, 255, 0.02);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --accent: #8f8fff;
+  --accent-fill: #8f8fff;
+  --glow: rgba(107, 107, 255, 0.3);
+  --wash: rgba(107, 107, 255, 0);
+  --rule: rgba(233, 227, 216, 0);
+  --shadow-color: rgba(0, 0, 0, 0.7);
 
+  --cm: #86a5e8;
   --pl: #e84a6f;
   --vh: #ff8a3d;
   --st: #8f8fff;
@@ -27,10 +36,131 @@
   --r-lg: 20px;
   --r-md: 14px;
   --r-sm: 10px;
-  --shadow-lift: 0 60px 100px -20px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 60px 100px -20px var(--shadow-color);
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- Scroll themes ----
+   main.js puts data-theme on <body> for the app section that is crossing the
+   middle of the viewport. The colour tokens are registered so the whole page
+   fades from one app's scheme to the next instead of snapping. */
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #0a0a0f; }
+@property --bg-2 { syntax: "<color>"; inherits: true; initial-value: #111117; }
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #f5f5f7; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #a1a1aa; }
+@property --dim { syntax: "<color>"; inherits: true; initial-value: #6e6e73; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.08); }
+@property --border-strong { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.18); }
+@property --glass { syntax: "<color>"; inherits: true; initial-value: rgba(10, 10, 15, 0.72); }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.02); }
+@property --surface-hover { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.08); }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #8f8fff; }
+@property --accent-fill { syntax: "<color>"; inherits: true; initial-value: #8f8fff; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: rgba(107, 107, 255, 0.3); }
+@property --wash { syntax: "<color>"; inherits: true; initial-value: rgba(107, 107, 255, 0); }
+@property --rule { syntax: "<color>"; inherits: true; initial-value: rgba(233, 227, 216, 0); }
+@property --shadow-color { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.7); }
+
+/* CookMore: white ruled paper, graphite text, blue ink */
+body[data-theme="cm"] {
+  --bg: #fbf9f4;
+  --bg-2: #ffffff;
+  --fg: #2a2320;
+  --muted: #6b5d52;
+  --dim: #8c7f73;
+  --border: rgba(42, 35, 32, 0.16);
+  --border-strong: rgba(42, 35, 32, 0.45);
+  --glass: rgba(251, 249, 244, 0.8);
+  --surface: rgba(255, 255, 255, 0.75);
+  --surface-hover: rgba(43, 76, 140, 0.1);
+  --accent: #2b4c8c;
+  --accent-fill: #2b4c8c;
+  --glow: rgba(94, 60, 143, 0.26);
+  --wash: rgba(43, 76, 140, 0.08);
+  --rule: #e9e3d8;
+  --shadow-color: rgba(42, 35, 32, 0.3);
+}
+
+/* Petly: soft blush, white cards, coral pink */
+body[data-theme="pl"] {
+  --bg: #fdeef2;
+  --bg-2: #ffffff;
+  --fg: #1b1418;
+  --muted: #6d5c64;
+  --dim: #94848b;
+  --border: rgba(80, 20, 45, 0.12);
+  --border-strong: rgba(80, 20, 45, 0.32);
+  --glass: rgba(253, 238, 242, 0.8);
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-hover: rgba(232, 74, 111, 0.12);
+  --accent: #c4264f;
+  --accent-fill: #e84a6f;
+  --glow: rgba(232, 74, 111, 0.34);
+  --wash: rgba(232, 74, 111, 0.16);
+  --rule: rgba(233, 227, 216, 0);
+  --shadow-color: rgba(110, 30, 60, 0.3);
+}
+
+/* VitaminHelper: warm cream, orange */
+body[data-theme="vh"] {
+  --bg: #fff3e4;
+  --bg-2: #ffffff;
+  --fg: #1c150e;
+  --muted: #6f6050;
+  --dim: #97887a;
+  --border: rgba(90, 45, 0, 0.12);
+  --border-strong: rgba(90, 45, 0, 0.32);
+  --glass: rgba(255, 243, 228, 0.8);
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-hover: rgba(255, 138, 61, 0.16);
+  --accent: #ad4a04;
+  --accent-fill: #ff8a3d;
+  --glow: rgba(255, 138, 61, 0.38);
+  --wash: rgba(255, 138, 61, 0.2);
+  --rule: rgba(233, 227, 216, 0);
+  --shadow-color: rgba(120, 60, 10, 0.3);
+}
+
+/* Sleep Therapy: night-sky blue */
+body[data-theme="st"] {
+  --bg: #0a1757;
+  --bg-2: #101f6b;
+  --fg: #f3f5ff;
+  --muted: #b1bbec;
+  --dim: #8491c9;
+  --border: rgba(160, 180, 255, 0.18);
+  --border-strong: rgba(160, 180, 255, 0.38);
+  --glass: rgba(10, 23, 87, 0.74);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.14);
+  --accent: #9db2ff;
+  --accent-fill: #4a74ff;
+  --glow: rgba(61, 107, 255, 0.5);
+  --wash: rgba(61, 107, 255, 0.28);
+  --rule: rgba(233, 227, 216, 0);
+  --shadow-color: rgba(0, 0, 25, 0.65);
+}
+
+/* Dream Oracle: indigo night, star yellow */
+body[data-theme="dt"] {
+  --bg: #17123f;
+  --bg-2: #1f1952;
+  --fg: #f5f3ff;
+  --muted: #b6b1de;
+  --dim: #8a84b8;
+  --border: rgba(180, 170, 255, 0.18);
+  --border-strong: rgba(180, 170, 255, 0.38);
+  --glass: rgba(23, 18, 63, 0.74);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.14);
+  --accent: #ffe14d;
+  --accent-fill: #ffe14d;
+  --glow: rgba(64, 86, 232, 0.55);
+  --wash: rgba(64, 86, 232, 0.26);
+  --rule: rgba(233, 227, 216, 0);
+  --shadow-color: rgba(5, 0, 25, 0.65);
 }
 
 *,
@@ -53,6 +183,60 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition:
+    --bg 0.8s ease,
+    --bg-2 0.8s ease,
+    --fg 0.8s ease,
+    --muted 0.8s ease,
+    --dim 0.8s ease,
+    --border 0.8s ease,
+    --border-strong 0.8s ease,
+    --glass 0.8s ease,
+    --surface 0.8s ease,
+    --surface-hover 0.8s ease,
+    --accent 0.8s ease,
+    --accent-fill 0.8s ease,
+    --glow 0.8s ease,
+    --wash 0.8s ease,
+    --rule 0.8s ease,
+    --shadow-color 0.8s ease;
+}
+
+/* Page-wide backdrop behind the content: a colour wash in the active app's
+   accent and, for CookMore, the ruled lines of its paper. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(70vw 60vh at 88% 12%, var(--wash), transparent 70%),
+    radial-gradient(60vw 55vh at 6% 92%, var(--wash), transparent 70%);
+}
+
+body::after {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    var(--rule) 39px,
+    var(--rule) 40px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
 }
 
 a {
@@ -116,7 +300,7 @@ ul {
   display: inline-block;
   padding: 8px 16px;
   background: var(--fg);
-  color: #000;
+  color: var(--bg);
   border-radius: 999px;
   font-size: var(--f-small);
   font-weight: 500;
@@ -298,7 +482,7 @@ h3 {
 
 .btn-primary {
   background: var(--fg);
-  color: #000;
+  color: var(--bg);
   border-color: var(--fg);
 }
 
@@ -307,7 +491,7 @@ h3 {
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-hover);
   border-color: var(--border-strong);
 }
 
@@ -316,13 +500,13 @@ h3 {
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
   transition: border-color 0.15s, background 0.15s, transform 0.15s;
 }
 
 .card:hover {
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--surface-hover);
   transform: translateY(-2px);
 }
 
@@ -346,7 +530,7 @@ h3 {
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
 }
 
 /* ---- About / Timeline ---- */
@@ -383,7 +567,7 @@ h3 {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
 }
 
 .tl-item .yr {
@@ -500,7 +684,7 @@ h3 {
   padding: 10px 16px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   font-size: var(--f-small);
   white-space: nowrap;
   transition: background 0.15s;
@@ -512,7 +696,7 @@ h3 {
 }
 
 .store-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-hover);
 }
 
 .store-btn .sm {
@@ -525,60 +709,17 @@ h3 {
   cursor: default;
 }
 
-.app-pl {
-  background: linear-gradient(180deg, transparent, rgba(232, 74, 111, 0.07) 40%, transparent);
+/* Accent, bullets and the glow behind the phone come from the active theme. */
+.app .eyebrow-color {
+  color: var(--accent);
 }
 
-.app-pl .eyebrow-color,
-.app-pl .features li::before {
-  color: var(--pl);
-  background: var(--pl);
+.app .features li::before {
+  background: var(--accent-fill);
 }
 
-.app-pl .visual-glow {
-  background: radial-gradient(circle at center, rgba(232, 74, 111, 0.4), transparent 60%);
-}
-
-.app-vh {
-  background: linear-gradient(180deg, transparent, rgba(255, 138, 61, 0.06) 40%, transparent);
-}
-
-.app-vh .eyebrow-color,
-.app-vh .features li::before {
-  color: var(--vh);
-  background: var(--vh);
-}
-
-.app-vh .visual-glow {
-  background: radial-gradient(circle at center, rgba(255, 138, 61, 0.4), transparent 60%);
-}
-
-.app-st {
-  background: linear-gradient(180deg, transparent, rgba(107, 107, 255, 0.07) 40%, transparent);
-}
-
-.app-st .eyebrow-color,
-.app-st .features li::before {
-  color: var(--st);
-  background: var(--st);
-}
-
-.app-st .visual-glow {
-  background: radial-gradient(circle at center, rgba(107, 107, 255, 0.4), transparent 60%);
-}
-
-.app-dt {
-  background: linear-gradient(180deg, transparent, rgba(30, 58, 138, 0.1) 40%, transparent);
-}
-
-.app-dt .eyebrow-color,
-.app-dt .features li::before {
-  color: var(--dt);
-  background: var(--dt);
-}
-
-.app-dt .visual-glow {
-  background: radial-gradient(circle at center, rgba(30, 58, 138, 0.5), transparent 60%);
+.app .visual-glow {
+  background: radial-gradient(circle at center, var(--glow), transparent 60%);
 }
 
 .phone-mock {
@@ -645,7 +786,7 @@ h3 {
   padding: 24px;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
 }
 
 .process-step::before {
@@ -681,7 +822,7 @@ h3 {
   padding: 16px 20px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
 }
 
 .engagement-item .yr {
@@ -746,7 +887,7 @@ h3 {
   padding: 14px 18px;
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
   color: var(--fg);
   font-weight: 500;
 }
@@ -905,6 +1046,9 @@ h3 {
   padding: 12px 14px;
   text-align: left;
   vertical-align: top;
+  /* Six columns: wrap between words, never inside an app name. */
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .legal-table th {
@@ -949,6 +1093,11 @@ h3 {
   border-radius: 4px;
   margin-right: 6px;
   margin-bottom: 6px;
+}
+
+.app-badge.cm {
+  background: rgba(134, 165, 232, 0.15);
+  color: var(--cm);
 }
 
 .app-badge.pl {
@@ -1031,6 +1180,22 @@ h3 {
 
   .toc-mobile {
     display: block;
+  }
+}
+
+@media (max-width: 1040px) {
+  .nav-apps {
+    gap: 18px;
+  }
+
+  .nav-apps ~ .cta {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-apps {
+    display: none;
   }
 }
 
@@ -1125,8 +1290,8 @@ h3 {
 
   .legal-table {
     font-size: 11px;
-    min-width: 480px;
-    width: 480px;
+    min-width: 600px;
+    width: 600px;
     table-layout: auto;
   }
 

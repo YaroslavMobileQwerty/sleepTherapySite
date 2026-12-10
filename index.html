@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Yaroslav Pisotskyi — Senior React Native engineer and founder. Mobile products end-to-end: Petly, VitaminHelper, Sleep Therapy, Dream Oracle."
+      content="Yaroslav Pisotskyi — Senior React Native engineer and founder. Mobile products end-to-end: CookMore, Petly, VitaminHelper, Sleep Therapy, Dream Oracle."
     />
     <meta property="og:title" content="Yaroslav Pisotskyi · Mobile Products" />
     <meta
@@ -18,6 +18,7 @@
       name="facebook-domain-verification"
       content="kocvrwxkydr9ayyx5vg0ixeuf3xdaw"
     />
+    <meta name="theme-color" content="#0a0a0f" />
     <title>Yaroslav Pisotskyi · Mobile Products</title>
     <link rel="icon" href="./assets/SleepTherapyLogo.png" />
     <link rel="apple-touch-icon" href="./assets/SleepTherapyLogo.png" />
@@ -26,8 +27,9 @@
   <body>
     <nav class="nav">
       <a class="logo" href="index.html">Yaroslav Pisotskyi<span> · Mobile</span></a>
-      <ul>
+      <ul class="nav-apps">
         <li><a href="#about">About</a></li>
+        <li><a href="#cm">CookMore</a></li>
         <li><a href="#pl">Petly</a></li>
         <li><a href="#vh">VitaminHelper</a></li>
         <li><a href="#st">Sleep Therapy</a></li>
@@ -45,10 +47,10 @@
       </h1>
       <p class="lead">
         6+ years shipping React Native apps end-to-end — architecture,
-        monetization, AI integrations, releases. Four of them are my own.
+        monetization, AI integrations, releases. Five of them are my own.
       </p>
       <div class="actions">
-        <a class="btn btn-primary" href="#pl">See the apps →</a>
+        <a class="btn btn-primary" href="#cm">See the apps →</a>
         <a class="btn btn-ghost" href="about-us.html">About us</a>
       </div>
 
@@ -86,7 +88,8 @@
             <p>
               Currently Senior React Native Engineer at a confidential product
               company (NDA), previously 5 years at Qwerty Software. In parallel
-              I run my own apps — Petly, Sleep Therapy, VitaminHelper — to keep
+              I run my own apps — CookMore, Petly, Sleep Therapy, VitaminHelper — to
+              keep
               my hands on product growth, not just code.
             </p>
             <p class="skills">
@@ -121,7 +124,58 @@
       </div>
     </section>
 
-    <section class="app app-pl fade-in" id="pl">
+    <section class="app app-cm fade-in" id="cm" data-theme="cm">
+      <div class="app-inner">
+        <div class="app-text">
+          <div class="eyebrow-color">2026 · New</div>
+          <h3>CookMore</h3>
+          <p class="tagline">One step on screen. Every timer running.</p>
+          <p class="app-desc">
+            A cooking assistant built for how dinner really happens — the water
+            heats while the mince browns and the oven is already on. No ads, and
+            no account needed to start.
+          </p>
+          <ul class="features">
+            <li>
+              Recipes laid out in lanes — pot, pan, oven, cutting board — one
+              large step at a time, with its ingredients right on the step.
+            </li>
+            <li>
+              Several named timers in a pinned block, alarms you hear even on
+              silent, Live Activity and Dynamic Island. Cooking mode works
+              offline.
+            </li>
+            <li>
+              Up to three dishes in one session, each in its own colour, lined
+              up so everything is ready at once.
+            </li>
+            <li>
+              Edit recipes like a family notebook, let AI write new ones from
+              what is in your fridge, and get one shopping list sorted by aisle.
+            </li>
+          </ul>
+          <div class="stores">
+            <span class="store-btn disabled">App Store · <span class="sm">Soon</span></span>
+            <span class="store-btn disabled">Google Play · <span class="sm">Soon</span></span>
+          </div>
+        </div>
+        <div class="app-visual">
+          <div class="visual-wrap">
+            <div class="visual-glow"></div>
+            <div class="phone-mock">
+              <div class="phone-screen">
+                <img
+                  src="./assets/cookmore_app.jpg"
+                  alt="CookMore app screenshot: a cooking step with two timers running"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app app-pl fade-in" id="pl" data-theme="pl">
       <div class="app-inner">
         <div class="app-text">
           <div class="eyebrow-color">2026</div>
@@ -151,8 +205,20 @@
             </li>
           </ul>
           <div class="stores">
-            <span class="store-btn disabled">App Store · <span class="sm">Soon</span></span>
-            <span class="store-btn disabled">Google Play · <span class="sm">Soon</span></span>
+            <a
+              class="store-btn"
+              href="https://apps.apple.com/us/app/petly-pet-care-training/id6795103674"
+              target="_blank"
+              rel="noopener"
+              >App Store · <span class="sm">Download</span></a
+            >
+            <a
+              class="store-btn"
+              href="https://play.google.com/store/apps/details?id=com.yarapps.petly"
+              target="_blank"
+              rel="noopener"
+              >Google Play · <span class="sm">Download</span></a
+            >
           </div>
         </div>
         <div class="app-visual">
@@ -171,7 +237,7 @@
       </div>
     </section>
 
-    <section class="app app-vh reverse fade-in" id="vh">
+    <section class="app app-vh reverse fade-in" id="vh" data-theme="vh">
       <div class="app-inner">
         <div class="app-visual">
           <div class="visual-wrap">
@@ -232,7 +298,7 @@
       </div>
     </section>
 
-    <section class="app app-st fade-in" id="st">
+    <section class="app app-st fade-in" id="st" data-theme="st">
       <div class="app-inner">
         <div class="app-text">
           <div class="eyebrow-color">2025</div>
@@ -292,7 +358,7 @@
       </div>
     </section>
 
-    <section class="app app-dt reverse fade-in" id="dt">
+    <section class="app app-dt reverse fade-in" id="dt" data-theme="dt">
       <div class="app-inner">
         <div class="app-visual">
           <div class="visual-wrap">
